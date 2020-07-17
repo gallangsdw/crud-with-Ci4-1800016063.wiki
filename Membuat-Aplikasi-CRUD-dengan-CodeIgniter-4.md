@@ -464,5 +464,61 @@ untuk menampilkan data user maka bukalah file `view.php` pada folder `views` dan
 </html>
 ```
 
+<img width="675" alt="view crud" src="https://user-images.githubusercontent.com/62320260/87755557-657f0f80-c831-11ea-9d29-ae6dd5f6753a.PNG">
 
+Kode diatas terdapat tambahan berupa script untuk memanggil tambah data, tabel untuk menampilkan data user yang sudah tersimpan di database dan juga alert jika melakukan delete data.
+
+### Membuat Halaman view edit
+
+selanjutnya kita akan membuat halaman untuk mengubah data/edit atau update. kode yang digunakan hampir sama dengan form namun ada beberapa penyesuaian menjadi seperti berikut
+```
+<!doctype html>
+<html lang="en">
+
+<head>
+   <!-- Required meta tags -->
+   <meta charset="utf-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+   <!-- Bootstrap CSS -->
+   <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css" integrity="sha384-9aIt2nRpC12Uk9gS9baDl411NQApFmC26EwAOH8WgZl5MYYxFfc+NcPb1dKGj7Sk" crossorigin="anonymous">
+
+   <title>Ubah data</title>
+</head>
+<body>
+   <div class="container">
+   <div class="row">
+      <div class="col-md-4 mx-auto pt-5">
+      <h2>Ubah Data</h2><br>
+      <form action="/user/updateData" method="POST">
+         <div class="form-group">
+            <input type="text" class="form-control" name="user_id" value="<?= $user->id; ?>" readonly>
+         </div>
+         <div class="form-group">
+            <input type="text" class="form-control" name="user_nama" value="<?= $user->nama; ?>">
+         </div>
+         <div class="form-group">
+            <input type="text" class="form-control" name="user_email" value="<?= $user->email; ?>">
+         </div>
+         <div class="form-group">
+            <input type="text" class="form-control" name="user_pass" value="<?= $user->pass; ?>" readonly>
+         </div>
+         <button class="btn btn-primary" type="submit">Simpan</button>
+      </form>
+   </div>
+   </div>
+   </div>
+
+   <!-- Optional JavaScript -->
+   <!-- jQuery first, then Popper.js, then Bootstrap JS -->
+   <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
+   <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous"></script>
+   <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/js/bootstrap.min.js" integrity="sha384-OgVRvuATP1z7JjHLkuOU7Xw704+h835Lr+6QL9UvYjZE3Ipu6Tp75j7Bh/kR0JKI" crossorigin="anonymous"></script>
+</body>
+
+</html>
+``` 
+<img width="673" alt="view edit" src="https://user-images.githubusercontent.com/62320260/87756461-281b8180-c833-11ea-9b22-0af3d1208d54.PNG">
+
+dari kode diatas setiap class input memilki value yang sesuai dengan row pada database untuk menampilkan masing-masing nilainya
 
