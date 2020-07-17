@@ -117,6 +117,28 @@ class Login extends BaseController
 
 <img width="670" alt="login controller" src="https://user-images.githubusercontent.com/62320260/87679167-0d4efb80-c7a6-11ea-8b19-b5045c752c13.PNG">
 
+Kemudian kita buat controller `user` untuk menampilkan view jika user berhasil masuk/login. Kodenya seperti dibawah ini
+```
+<?php
+
+namespace App\Controllers;
+
+use App\Models\M_user;
+
+class User extends BaseController
+{
+   public function index()
+   {
+      if (session()->get('nama') == '') {
+         session()->setFlashdata('gagal', 'Anda belum login');
+         return redirect()->to(base_url('login'));
+      }
+
+      return view('view', $data);
+   }
+}
+```
+
 Jika sudah mari lanjut ke langkah berikutnya
 
 ### Membuat views untuk login
@@ -231,4 +253,124 @@ pada tampilan diatas kita menambahkan navbar dengan button tambah data dan logou
         <a class="nav-link" href="<?= base_url('login/logout'); ?>" tabindex="-1" aria-disabled="true">Logout</a>
       </li>
 ```
+
+jika sistem login telah berhasil dibuat mari kita lanjutkan dengan membuat aplikasi CRUDnya.
+
+### Menambahkan Method pada Model
+
+kali ini kita kan menambahkan beberapa method yang dibutuhkan, pertama adalah `get_user` yang digunakan untuk menampilkan data user yang telah tersimpan pada database. Kodenya akan seperti dibawah ini
+```
+public function get_user($id = false)
+	{
+		if ($id === false) {
+			return $this->findAll();
+		}
+
+		return $this->getWhere(['id' => $id]);
+	}
+```
+kemudian tambahkan juga method `saveUser` untuk menyimpan data user saat melakukan penambahan data. kodenya seperti berikut
+```
+public function saveUser($data)
+	{
+		$query = $this->db->table($this->table)
+			->insert($data);
+		return $query;
+	}
+```
+setelah itu kita buat method `deleteUser` yang berguna tidak lain tidak bukan untuk menghapus data user
+```
+public function deleteUser($id)
+	{
+		$query = $this->db->table($this->table)
+			->delete(['id' => $id]);
+		return $query;
+	}
+```
+kemudian method yang terakhir adalah `updateUser` untuk melakukan perubahan data pada user, method ini sedikit berbeda dengan `saveUser` karena pada method `saveUser` akan menambahkan row baru pada database sendangkan method ini tidak
+```
+public function updateUser($data, $id)
+	{
+		return $this->db->table('user')->update($data, ['id' => $id]);
+	}
+```
+
+jika sudah maka tampilan model `M_User.php` akan seperti ini
+
+<img width="680" alt="model crud" src="https://user-images.githubusercontent.com/62320260/87746735-850b3d80-c81b-11ea-8d69-ea13ba76d44b.PNG">
+
+### Menambahkan method pada controller
+
+Setelah selesai bermain-main dengan model sekarang kita buat beberapa method pada file `user` sebagai controllernya. sesuaikan kode pada `function index()` menjadi seperti dibawah ini. ada beberapa tambahan kode untuk menampilkan daftar user
+
+```
+   public function index()
+   {
+      if (session()->get('nama') == '') {
+         session()->setFlashdata('gagal', 'Anda belum login');
+         return redirect()->to(base_url('login'));
+      }
+
+      $model = new M_user();
+      $data['user'] = $model->get_user();
+
+      return view('view', $data);
+   }
+```
+
+lalu kita buat juga method `tambahdata()` dan `save()` yang berguna untuk menampikan halaman tambah data dan menyimpan data yang dimasukkan. kodenya seperti dibawah ini
+```
+ public function tambahdata()
+   {
+      echo view('view_tambah');
+   }
+
+   public function save()
+   {
+      $model = new M_user();
+      $data = [
+         'nama' => $this->request->getPost('nama'),
+         'email' => $this->request->getPost('email'),
+         'pass' => $this->request->getPost('pass')
+      ];
+      $model->saveUser($data);
+      return redirect()->to('/user');
+   }
+```
+jika sudah, lalu kita buat method `delete` yang berguna untuk menghapus data user yang akan diolah oleh model tadi
+```
+public function delete($id)
+   {
+      $model = new M_user();
+      $model->deleteUser($id);
+      return redirect()->to('/user');
+   }
+```
+Kemudian yang terakhir adalah membuat method `edit()` dan `updateData()` yang berguna untuk menampilkan halaman edit dan menyimpan hasil perubahannya
+```
+ public function edit($id)
+   {
+      $model = new M_user();
+      $data['user'] = $model->get_user($id)->getRow();
+      return view('view_edit', $data);
+   }
+
+   public function updateData()
+   {
+      $model = new M_user();
+      $id = $this->request->getPost('id');
+      $data = [
+         'nama' => $this->request->getPost('nama'),
+         'email' => $this->request->getPost('email')
+      ];
+      $model->updateUser($data, $id);
+      return redirect()->to('/user');
+   }
+   //--------------------------------------------------------------------
+
+}
+```
+maka tampilan dari controller `user.php` akan seperti dibawah ini
+
+<img width="674" alt="user cntrl" src="https://user-images.githubusercontent.com/62320260/87748098-32cc1b80-c81f-11ea-9912-f1d774fb6cdb.PNG">
 
