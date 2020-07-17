@@ -522,3 +522,103 @@ selanjutnya kita akan membuat halaman untuk mengubah data/edit atau update. kode
 
 dari kode diatas setiap class input memilki value yang sesuai dengan row pada database untuk menampilkan masing-masing nilainya
 
+### Membuat halaman view tambah data
+
+kemudian kita buat halaman tampilan untuk menambah data dengan nama `view_tambah` dengan kode seperti dibawah ini
+```
+<!doctype html>
+<html lang="en">
+
+<head>
+   <!-- Required meta tags -->
+   <meta charset="utf-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+   <!-- Bootstrap CSS -->
+   <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css" integrity="sha384-9aIt2nRpC12Uk9gS9baDl411NQApFmC26EwAOH8WgZl5MYYxFfc+NcPb1dKGj7Sk" crossorigin="anonymous">
+
+   <title>tambah data</title>
+</head>
+
+<body>
+   <div class="container">
+   <div class="row">
+      <div class="col-md-4 mx-auto pt-5">
+         <h2>Tambah Data</h2> <br>
+            <form action="/user/save" method="POST">
+               <div class="form-group">
+               
+                  <input type="text" class="form-control" name="nama" placeholder="Nama">
+               </div>
+               <div class="form-group">
+                  <input type="text" class="form-control" name="email" placeholder="Email">
+               </div>
+               <div class="form-group">
+                  <input type="password" class="form-control" name="pass" placeholder="password">
+               </div>
+               <button class="btn btn-primary" type="submit">Simpan</button>
+            </form>
+      </div>
+     </div> 
+   </div>
+
+   <!-- Optional JavaScript -->
+   <!-- jQuery first, then Popper.js, then Bootstrap JS -->
+   <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
+   <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous"></script>
+   <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/js/bootstrap.min.js" integrity="sha384-OgVRvuATP1z7JjHLkuOU7Xw704+h835Lr+6QL9UvYjZE3Ipu6Tp75j7Bh/kR0JKI" crossorigin="anonymous"></script>
+</body>
+
+</html>
+```
+
+<img width="675" alt="view tambah" src="https://user-images.githubusercontent.com/62320260/87763068-53f03480-c83e-11ea-8396-d63caf6de1d1.PNG">
+
+Cara kerja dari kode diatas sebenarnya hampir sama dengan login form namun data yang dikirim adalah ke controller `user.php` dan ke method `save` pada controller tersebut
+
+### Hasil
+
+Langkah terakhir adalah mencobanya, jangan lupa tulis `c:/xampp/php/php spark serve` pada terminal dan mari kita coba
+
+<img width="596" alt="coba login" src="https://user-images.githubusercontent.com/62320260/87762941-15f31080-c83e-11ea-983d-28acb8783d20.PNG">
+
+setalah berhasil login maka akan didirect ke halaman view seperti ini
+
+<img width="931" alt="coba view" src="https://user-images.githubusercontent.com/62320260/87762946-17bcd400-c83e-11ea-9318-22e276b278c5.PNG">
+
+mari kita coba lihat terlebih dahulu isi databasenya
+
+<img width="382" alt="db sblm tambah" src="https://user-images.githubusercontent.com/62320260/87762945-17bcd400-c83e-11ea-9620-b3456dad8a17.PNG">
+
+pada tabel tersebut terdapat 4 data, mari kita tambahkan data dengan mengeklik tombol tambah data pada aplikasi CRUD yang sudah kita buat tadi
+
+<img width="549" alt="coba tambah" src="https://user-images.githubusercontent.com/62320260/87762944-17243d80-c83e-11ea-84dd-edcf97852198.PNG">
+
+jika sudah disimpan maka otomatis akan didirect ke halaman awal dan tampilan menjadi seperti ini
+
+<img width="902" alt="view stlh tambah" src="https://user-images.githubusercontent.com/62320260/87762966-1e4b4b80-c83e-11ea-984b-0b21af590f23.PNG">
+
+data pada database pun juga bertambah
+
+<img width="399" alt="db stlh tambah" src="https://user-images.githubusercontent.com/62320260/87763794-88182500-c83f-11ea-82b7-cdf0b0af0b3d.PNG">
+
+lalu kita coba melakukan perubahan atau update seperti dibawah ini
+
+<img width="595" alt="coba edit" src="https://user-images.githubusercontent.com/62320260/87762949-18ee0100-c83e-11ea-8e36-7eb3c0b03e33.PNG">
+
+jika sudah disimpan maka otomatis tampilan data akan berubah seperti ini
+
+<img width="908" alt="view stlh edit" src="https://user-images.githubusercontent.com/62320260/87762961-1db2b500-c83e-11ea-9f56-f4e61ef1c933.PNG">
+
+kemudian kita akan mencoba menghapus data tersebut dan akan muncul alert seperti berikut
+
+<img width="912" alt="coba hapus" src="https://user-images.githubusercontent.com/62320260/87762950-19869780-c83e-11ea-991f-6999373752b1.PNG">
+
+jika sudah dihapus maka halaman awal akan otomatis menjadi seperti berikut
+
+<img width="931" alt="coba view" src="https://user-images.githubusercontent.com/62320260/87762946-17bcd400-c83e-11ea-9318-22e276b278c5.PNG">
+
+### Tentang Penulis
+> Wiki ini ditulis oleh Gallang Sadewa, beberapa langkah yang disertai dengan screenshot ada yang sedikit berbeda karena ada penyesuaian agar tidak terjadi error
+
+> Made with love by [@gallangsdw](https://www.instagram.com/gallangsdw/)
